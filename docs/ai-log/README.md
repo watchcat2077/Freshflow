@@ -35,3 +35,4 @@ report refers to. The prompts that started the larger sessions are in `docs/prom
 | 6 Oct 2026 | `2026-10-06-repository-cleanup.md` | Repository scope reduced to what the specification asks for; five specification-versus-code mismatches settled on 7 October |
 | 13 Oct 2026 | `2026-10-13-submission-review.md` | Submission review: topology tests under `TopologyTestDriver`, global exception handler, comment sweep, specifications aligned with the code |
 | 13 Oct 2026 | `2026-10-13-fr13-final-hour-fix.md` | FR13 final-hour finding: four policy tests written and watched failing, halted before the code change because `InsightTopologyTest` asserts the truncation; team ruling of 18 October 2026: not merged, recorded as spec-05 G-8 |
+| 17 Dec 2026 | `2026-12-17-ci-and-role-wording.md` | After submission: a GitHub Actions workflow that runs the test suite on every push, and the README's role paragraph reworded to state plainly how the code was produced |
