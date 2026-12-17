@@ -15,7 +15,7 @@ proposal came from a person or from the agent.
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)
 ![Kafka Streams](https://img.shields.io/badge/Apache%20Kafka-Streams-231F20?logo=apachekafka&logoColor=white)
 ![LangChain4j](https://img.shields.io/badge/LangChain4j-Gemini-4285F4?logo=googlegemini&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-207-brightgreen)
+[![CI](https://github.com/watchcat2077/Freshflow/actions/workflows/ci.yml/badge.svg)](https://github.com/watchcat2077/Freshflow/actions/workflows/ci.yml)
 
 **At a glance**
 
@@ -31,10 +31,14 @@ proposal came from a person or from the agent.
 - **Spec-first:** 6 specifications, 6 architecture decision records and 28 logged AI-assisted
   development sessions.
 
-**My role.** I set up the repository and wrote the specification set. I also implemented the four
-services, the Kafka Streams topology and both agents: 107 of the 109 commits. I worked spec-first
-with an AI coding assistant. Reuben Kruger and Modhuri Dey Sithi contributed the use-case analysis
-and the architecture diagram.
+**My role.** I set up the repository and wrote the specification set. The four services, the
+Kafka Streams topology and both agents were then built spec-first with an AI coding agent
+(Claude Code) that I directed and reviewed: about nine in ten commits carry its co-author line,
+and the build sessions are logged in `docs/ai-log/`. My part was deciding what to build and checking
+that it was built right: the specifications, the phase gates (failing tests before any
+implementation) and the rulings where the agent's output and the specifications disagreed.
+Reuben Kruger and Modhuri Dey Sithi contributed the use-case analysis and the architecture
+diagram.
 
 ## Contents
 
@@ -490,6 +494,8 @@ is not in H2; it lives in the service's state stores and is read through the end
 .\mvnw.cmd test
 ```
 
+GitHub Actions runs the same suite on every push (`.github/workflows/ci.yml`, Java 21 on Linux).
+
 207 tests in the five modules that have tests (inventory 23, sales 21, pricing 57, insight 91,
 pos-simulator 15), and every one runs without Kafka and without a network
 connection: the Kafka adapters are switched off by the `test` profile, and the agents run
@@ -582,6 +588,7 @@ scripts/              start-all.ps1, demo.ps1, stop-all.ps1, kafka-smoke-test.ps
 assets/               the diagrams shown in this README
 .run/                 IntelliJ run configurations
 docker-compose.yml    single-node Kafka
+.github/workflows/    ci.yml: the test suite on every push
 CLAUDE.md             the constraints the AI coding agent works under
 ```
 
